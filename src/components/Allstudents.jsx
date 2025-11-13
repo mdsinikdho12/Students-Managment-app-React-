@@ -1,5 +1,7 @@
 import { useContext } from "react";
 import { StudentContext } from "../contexts/StudentContext";
+import SingleStudent from "../components/SingleStudent";
+import toast from "react-hot-toast";
 
 function Allstudents() {
   const contextData = useContext(StudentContext);
@@ -10,6 +12,7 @@ function Allstudents() {
     );
     contextData.setAllStudents(newStudents);
     contextData.setEditMode(false);
+    toast.success("Student is Deleted!");
   };
 
   const Editehandler = (studentid) => {
@@ -18,7 +21,7 @@ function Allstudents() {
     );
     contextData.setEditMode(true);
     contextData.setEditableStudent(toBeEditedStudent);
-    contextData.setStudentName(contextData.editableStudent.name);
+    contextData.setStudentName(toBeEditedStudent.name);
   };
 
   const presentHandler = (studentid) => {
@@ -26,9 +29,9 @@ function Allstudents() {
       (item) => item.id === studentid
     );
     if (student.isPresent === true) {
-      alert("bhi ai to age teke present ase ☹️");
+      toast.error("bhi ai to age teke present ase ☹️");
     } else if (student.isPresent === false) {
-      alert("ai student  to absent ase 🙄");
+      toast.error("ai student  to absent ase 🙄");
     } else if (student.isPresent === undefined) {
       const newStudent = contextData.allStudents.map((item) => {
         if (item.id === studentid) {
@@ -47,9 +50,9 @@ function Allstudents() {
       (item) => item.id === studentid
     );
     if (student.isPresent === true) {
-      alert("bhi ai to age teke present ase ☹️");
+      toast.error("bhi ai to age teke present ase ☹️");
     } else if (student.isPresent === false) {
-      alert("ai student  to absent ase 🙄");
+      toast.error("ai student  to absent ase 🙄");
     } else if (student.isPresent === undefined) {
       const newStudent = contextData.allStudents.map((item) => {
         if (item.id === studentid) {
@@ -65,16 +68,19 @@ function Allstudents() {
 
   return (
     <div className="all-list">
-      <h2>All Students</h2>
-      <ul>
+      <h2 className="text-2xl text-center text-white font-medium">
+        All Students
+      </h2>
+      <ul className="text-white">
         {contextData.allStudents.map((student) => (
-          <li key={student.id}>
-            <span>{student.name}</span>
-            <button onClick={() => Editehandler(student.id)}>Edit</button>
-            <button onClick={() => DeleteHandler(student.id)}>Delete</button>
-            <button onClick={() => presentHandler(student.id)}>Present</button>
-            <button onClick={() => AdsentHandler(student.id)}>Absent</button>
-          </li>
+          <SingleStudent
+            key={student.id}
+            student={student}
+            DeleteHandler={DeleteHandler}
+            Editehandler={Editehandler}
+            AdsentHandler={AdsentHandler}
+            presentHandler={presentHandler}
+          />
         ))}
       </ul>
     </div>

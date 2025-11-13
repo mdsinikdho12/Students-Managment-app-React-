@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import { StudentContext } from "../contexts/StudentContext";
+import PresentStudentList from "./PresentStudentList";
 
 function PresentList() {
   const contextData = useContext(StudentContext);
@@ -15,19 +16,19 @@ function PresentList() {
   };
   return (
     <div className="present-list">
-      <h2>Present Students</h2>
+      <h2 className="text-2xl text-center text-white font-medium">
+        Present Students
+      </h2>
 
       <ul>
         {contextData.allStudents
           .filter((item) => item.isPresent === true)
           .map((student) => (
-            <li>
-              {" "}
-              <span>{student.name}</span>{" "}
-              <button onClick={() => ToggoleHandeler(student.id)}>
-                Accidentaly Added
-              </button>
-            </li>
+            <PresentStudentList
+              key={student.id}
+              student={student}
+              ToggoleHandeler={ToggoleHandeler}
+            />
           ))}
       </ul>
     </div>
