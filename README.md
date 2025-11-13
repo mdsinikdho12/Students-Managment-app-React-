@@ -1,18 +1,35 @@
-# React + Vite
+React-এ সবসময় Data parent component থেকে child component এ Flow হয়। এজন্য parent থেকে child-এ props আকারে ডেটা পাঠাতে হয়।
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+কিন্তু অনেক সময় দেখা যায়, এক কম্পোনেন্ট থেকে আরেক কম্পোনেন্টে ডেটা পাঠাতে গেলে তাদের মধ্যে কোনো সরাসরি কোনো parent child Relationship থাকে না ,তখন আমাদের সেই দুই কম্পোনেন্টের common parent খুঁজে বের করে সেখানে state lifting করতে হয় মানে sate উপরে উঠাতে হয় ।
 
-## React Compiler
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
 
-Note: This will impact Vite dev & build performances.
+এই প্রসেস এ বারবার props আকারে ডেটা পাঠাতে গিয়ে “props drilling” সমস্যা তৈরি হয় ,অর্থাৎ ডেটা এমন কিছু কম্পোনেন্টের মধ্য দিয়ে যায় যেগুলোর ওই ডেটার আসলে কোন প্রোয়োজন নেই।
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+এই সমস্যার সমাধানের জন্য React নিয়ে আসে Context API, যার মাধ্যমে আমরা props drilling ছাড়াই ডেটা সরাসরি যেকোনো child component-এ পাঠাতে পারি। ফলে কোড আরও clean, readable এবং maintainable হয়ে যায়। 
+
+
+
+এই প্রোজেক্টা এই Context api use করে বানানো 
+
+এই প্রজেক্টে আমি ব্যবহার করেছি:
+
+-⚛️ React.js – UI
+
+-🎨 Tailwind CSS
+
+-🔔 React Hot Toast
+
+-☁️ Vercel
+
+
+
+🔗 https://students-managment-app-react.vercel.app/
+
+GitHub Repository 🔗 https://github.com/mdsinikdho12/Students-Managment-app-React-
+
+ধন্যবাদ 🖤
